@@ -43,13 +43,12 @@ defmodule Meeseeks.Mixfile do
       {:dialyxir, "~> 0.5", only: :dev, runtime: false},
 
       # Docs
-      {:ex_doc, "~> 0.24.0", only: :docs, runtime: false}
+      {:ex_doc, "~> 0.40.5", only: :docs, runtime: false}
     ]
   end
 
   defp docs do
     [
-      markdown_processor: ExDoc.Markdown.Meeseeks,
       source_url: @source_url,
       source_ref: "v#{@version}",
       formatters: ["html"],
