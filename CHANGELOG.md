@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixes
+
+  * Fix `one` and `fetch_one` raising a `FunctionClauseError` when more than one filtered node matches after a combinator
+
 ## v0.18.0 (2025-06-01)
 
 ### Compatibility

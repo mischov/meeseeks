@@ -192,16 +192,21 @@ defmodule Meeseeks.Select do
 
   defp walk_filtered(nodes, document, selector, context) do
     # For each remaining node either
-    Enum.reduce(nodes, context, fn node, context ->
-      case Selector.combinator(selector) do
-        # Add the node to the accumulator if there is no combinator
-        nil ->
-          Context.add_to_accumulator(context, document, node.id)
+    Enum.reduce(nodes, context, fn
+      # Stop once the accumulator is complete
+      _node, %{@return? => true} = context ->
+        context
 
-        # Or walk the combinator
-        combinator ->
-          walk_combinator(combinator, node, document, context)
-      end
+      node, context ->
+        case Selector.combinator(selector) do
+          # Add the node to the accumulator if there is no combinator
+          nil ->
+            Context.add_to_accumulator(context, document, node.id)
+
+          # Or walk the combinator
+          combinator ->
+            walk_combinator(combinator, node, document, context)
+        end
     end)
   end
 
