@@ -2,6 +2,7 @@ defmodule Meeseeks.SelectTest do
   use ExUnit.Case
 
   import Meeseeks.CSS
+  import Meeseeks.XPath
 
   alias Meeseeks.{Accumulator, Context, Error, Result, Select}
 
@@ -167,6 +168,22 @@ defmodule Meeseeks.SelectTest do
     ]
 
     assert Select.all(@document, selector, %{}) == expected
+  end
+
+  test "select first when several filtered nodes match after a combinator" do
+    document =
+      Meeseeks.Parser.parse("""
+      <div>
+        <h2>1</h2><p class="x">a</p>
+        <h2>2</h2><p class="x">b</p>
+      </div>
+      """)
+
+    selector = xpath("//h2/following-sibling::p[@class='x']")
+    [first | _] = Select.all(document, selector, %{})
+
+    assert Select.one(document, selector, %{}) == first
+    assert Select.fetch_one(document, selector, %{}) == {:ok, first}
   end
 
   test "select with string instead of selector" do
