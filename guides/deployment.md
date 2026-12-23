@@ -1,33 +1,22 @@
 # Deployment
 
-Meeseeks requires that the Rust compiler be [installed](https://www.rust-lang.org/tools/install) wherever Meeseeks is compiled.
+Meeseeks does not require Rust to be installed. [`meeseeks_html5ever`](https://github.com/mischov/meeseeks_html5ever) provides precompiled NIFs, and the right one for your platform is downloaded when it is compiled, so the environment where you compile needs to be able to download files from GitHub.
 
-### Deploying to Heroku
+### Deploying to Alpine Linux
 
-Most Heroku buildpacks for Elixir do not come with Rust installed; you will need to:
-
-- Add a Rust buildpack to your app, setting it to run before Elixir; and
-- Add a `RustConfig` file to your project's root directory, with `RUST_SKIP_BUILD=1` set.
-
-For example:
-```bash
-heroku buildpacks:add -i 1 https://github.com/emk/heroku-buildpack-rust.git
-echo "RUST_SKIP_BUILD=1" > RustConfig
-```
-
-### Deploying with Docker
-
-Make sure Rust is installed prior to running `mix deps.compile`. You can see examples of what commands to include in your Dockerfile by looking at the official Rust Dockerfiles. For example, here are the commands for [`alpine3.11`](https://github.com/rust-lang/docker-rust/blob/009cc0a821ff773d54875350312731ed490d5cce/1.43.1/alpine3.11/Dockerfile) based images.
-
-If your Dockerfile is separated into a build stage and a release stage Rust only needs to be installed on the build stage. **However**, your release stage will need to have `libgcc` installed.
-
-Alpine, for example, does not include `libgcc` by default and you will need to install it.
+The precompiled NIFs for Alpine need `libgcc`, which Alpine does not include by default. If your Dockerfile is separated into a build stage and a release stage, make sure `libgcc` is installed in the release stage.
 
 ```
 RUN apk add --no-cache libgcc
 ```
 
-You will also need to have the following environment variable set during the `build` stage or else `mix compile` will fail.
+### Compiling the NIF yourself
+
+If there is no precompiled NIF for your platform, or you do not want to use one, you can [force compilation](https://github.com/mischov/meeseeks_html5ever#dependencies). The Rust compiler must then be [installed](https://www.rust-lang.org/tools/install) wherever Meeseeks is compiled.
+
+With Docker, that means installing Rust in the build stage before running `mix deps.compile`. Rust is not needed in the release stage.
+
+On Alpine, you will also need to have the following environment variable set during the build stage.
 
 ```
 RUSTFLAGS='--codegen target-feature=-crt-static'
