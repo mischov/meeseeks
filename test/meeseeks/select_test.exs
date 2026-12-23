@@ -6,6 +6,21 @@ defmodule Meeseeks.SelectTest do
 
   alias Meeseeks.{Accumulator, Context, Error, Result, Select}
 
+  defmodule StopAtFirstAdded do
+    use Meeseeks.Accumulator
+
+    defstruct ids: []
+
+    @impl true
+    def add(%{ids: ids} = acc, _document, id), do: %{acc | ids: [id | ids]}
+
+    @impl true
+    def complete?(%{ids: ids}), do: ids != []
+
+    @impl true
+    def return(%{ids: ids}), do: ids
+  end
+
   @document Meeseeks.Parser.parse("""
             <html>
               <head></head>
@@ -184,6 +199,38 @@ defmodule Meeseeks.SelectTest do
 
     assert Select.one(document, selector, %{}) == first
     assert Select.fetch_one(document, selector, %{}) == {:ok, first}
+  end
+
+  test "select one returns the first match in the document" do
+    document =
+      Meeseeks.Parser.parse("""
+      <section>
+        <h2>1</h2>
+        <section><h2>2</h2><p class="x">a</p></section>
+        <p class="x">b</p>
+      </section>
+      """)
+
+    selectors = [
+      css("section > p"),
+      css("h2 ~ p"),
+      xpath("//p"),
+      xpath("//p[@class='x']"),
+      xpath("//h2/following-sibling::p")
+    ]
+
+    for selector <- selectors do
+      [first, _second] = Select.all(document, selector, %{})
+
+      assert Select.one(document, selector, %{}) == first
+      assert Select.fetch_one(document, selector, %{}) == {:ok, first}
+    end
+  end
+
+  test "select stops adding filtered nodes once the accumulator is complete" do
+    context = Context.add_accumulator(%{}, %StopAtFirstAdded{})
+
+    assert [_only_one] = Select.select(@document, xpath("//p[@*]"), context)
   end
 
   test "select with string instead of selector" do

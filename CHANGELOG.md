@@ -14,6 +14,7 @@
 ### Fixes
 
   * Fix `one` and `fetch_one` raising a `FunctionClauseError` when more than one filtered node matches after a combinator
+  * Fix `one` and `fetch_one` returning a later match instead of the first (depth-first) for some selectors with combinators, such as `div > p` and `//p`. They now check every match, so they can be slower on large documents
 
 ## v0.18.0 (2025-06-01)
 
