@@ -11,13 +11,13 @@ jobs:
     name: Check formatting
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
       - name: Set up Elixir
         uses: erlef/setup-beam@v1
         with:
-          otp-version: 27.0
-          elixir-version: 1.18
+          otp-version: "29"
+          elixir-version: "1.20"
 
       - name: Check Elixir formatting
         run: mix format --check-formatted
@@ -32,17 +32,17 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - elixir: 1.16
-            otp: 26
-          - elixir: 1.17
-            otp: 27
-          - elixir: 1.18
-            otp: 27
+          - elixir: "1.18"
+            otp: "27"
+          - elixir: "1.19"
+            otp: "28"
+          - elixir: "1.20"
+            otp: "29"
 
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
       - name: Set up Elixir
         uses: erlef/setup-beam@v1
@@ -51,7 +51,7 @@ jobs:
           elixir-version: ${{ matrix.elixir }}
 
       - name: Retrieve cached Elixir dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         id: mix-cache
         with:
           path: deps
@@ -60,7 +60,7 @@ jobs:
             ${{ runner.os }}-${{ matrix.otp }}-${{ matrix.elixir }}-mix-
 
       - name: Retrieve cached Elixir build
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         id: build-cache
         with:
           path: _build

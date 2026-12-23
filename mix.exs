@@ -13,7 +13,7 @@ defmodule Meeseeks.Mixfile do
     [
       app: :meeseeks,
       version: @version,
-      elixir: "~> 1.7",
+      elixir: "~> 1.18",
       compilers: compilers(),
       deps: deps(),
 
@@ -37,7 +37,7 @@ defmodule Meeseeks.Mixfile do
 
   defp deps do
     [
-      {:meeseeks_html5ever, "~> 0.15.0"},
+      {:meeseeks_html5ever, "~> 0.16.0"},
 
       # Dev
       {:dialyxir, "~> 0.5", only: :dev, runtime: false},
