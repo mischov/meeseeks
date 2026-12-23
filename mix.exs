@@ -7,7 +7,7 @@ defmodule Meeseeks.Mixfile do
   """
 
   @source_url "https://github.com/mischov/meeseeks"
-  @version "0.18.0"
+  @version "0.19.0"
 
   def project do
     [
