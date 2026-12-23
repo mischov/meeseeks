@@ -62,6 +62,12 @@ defmodule Meeseeks.Document do
 
   defstruct id_counter: nil, roots: [], nodes: %{}
 
+  @typedoc """
+  Identifies a node in a document.
+
+  Ids are meant to increase in depth-first order, and selection relies on
+  this to order nodes and results.
+  """
   @type node_id :: integer
   @type node_t :: Node.t()
   @type t :: %Document{
