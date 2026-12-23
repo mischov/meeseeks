@@ -14,6 +14,23 @@ defmodule Meeseeks.Result do
   ancestors need to account for the whole document, not just the contents of
   the result.
 
+  ## Sending Results to Other Processes
+
+  Results from the same document share that document in memory, but only
+  within a process. Sending results to another process, such as with `Task`,
+  `Flow`, or `IEx.pry/0`, copies the whole document once for every result.
+  For a large document with many results, that can use up all available
+  memory.
+
+  Extract the data you need first, then send that instead of the results:
+
+  ```elixir
+  document
+  |> Meeseeks.all(css("li"))
+  |> Enum.map(&Meeseeks.text/1)
+  |> Task.async_stream(&process_text/1)
+  ```
+
   ## Examples
 
       iex> import Meeseeks.CSS

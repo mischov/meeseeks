@@ -98,6 +98,8 @@ result = Meeseeks.one(document, xpath("//*[@id='main']//p"))
 
 Retrieve information from the [`Meeseeks.Result`](https://hexdocs.pm/meeseeks/Meeseeks.Result.html) with an extractor.
 
+Extract data before sending it to another process, because every result that is sent takes a copy of the whole document with it. See [`Meeseeks.Result`](https://hexdocs.pm/meeseeks/Meeseeks.Result.html) for details.
+
 The included extractors are `attr`, `attrs`, `data`, `dataset`, `html`, `own_text`, `tag`, `text`, `tree`.
 
 ```elixir
