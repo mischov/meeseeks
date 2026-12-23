@@ -27,8 +27,8 @@ defmodule Meeseeks do
   a `Meeseeks.Document` so that it can be queried.
 
   `Meeseeks.parse/1` parses the source as HTML, but `Meeseeks.parse/2`
-  accepts a second argument of either `:html` or `:xml` that specifies how
-  the source is parsed.
+  accepts a second argument of `:html`, `:xml`, or `:tuple_tree` that
+  specifies how the source is parsed.
 
   ```elixir
   document = Meeseeks.parse("<div id=main><p>1</p><p>2</p><p>3</p></div>")
@@ -88,6 +88,10 @@ defmodule Meeseeks do
   #=> {"p", [], ["1"]}
   ```
 
+  Extract data before sending it to another process, because every result
+  that is sent takes a copy of the whole document with it. See
+  `Meeseeks.Result` for details.
+
   The extraction functions `html` and `tree` work on `Meeseeks.Document`s in
   addition to `Meeseeks.Result`s.
 
@@ -97,7 +101,18 @@ defmodule Meeseeks do
   ```
   """
 
-  @type queryable :: Parser.source() | Document.t() | Result.t()
+  @typedoc """
+  An HTML or XML string, or a `Meeseeks.TupleTree`.
+  """
+  @type source :: String.t() | TupleTree.t()
+
+  @typedoc """
+  How to parse a source: as an HTML string, an XML string, or a
+  `Meeseeks.TupleTree`.
+  """
+  @type parser :: :html | :xml | :tuple_tree
+
+  @type queryable :: source | Document.t() | Result.t()
   @type extractable :: Document.t() | Result.t() | nil
   @type selectors :: Selector.t() | [Selector.t()]
 
@@ -107,7 +122,7 @@ defmodule Meeseeks do
   Parses a string or `Meeseeks.TupleTree` into a `Meeseeks.Document`.
 
   `parse/1` parses as HTML, while `parse/2` accepts a second argument of
-  either `:html`, `:xml`, or `tuple_tree` that specifies how the source is
+  either `:html`, `:xml`, or `:tuple_tree` that specifies how the source is
   parsed.
 
   ## Examples
@@ -121,12 +136,12 @@ defmodule Meeseeks do
       iex> Meeseeks.parse({"div", [{"id", "main"}], [{"p", [], ["Hello, Meeseeks!"]}]}, :tuple_tree)
       #Meeseeks.Document<{...}>
   """
-  @spec parse(Parser.source()) :: Document.t() | {:error, Error.t()}
+  @spec parse(source) :: Document.t() | {:error, Error.t()}
   def parse(source) do
     Parser.parse(source)
   end
 
-  @spec parse(Parser.source(), Parser.type()) :: Document.t() | {:error, Error.t()}
+  @spec parse(source, parser) :: Document.t() | {:error, Error.t()}
   def parse(source, parser) do
     Parser.parse(source, parser)
   end

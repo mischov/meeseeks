@@ -4,8 +4,8 @@ defmodule Meeseeks.Parser do
   alias Meeseeks.{Document, Error, TupleTree}
   alias Meeseeks.Document.{Comment, Data, Doctype, Element, ProcessingInstruction, Text}
 
-  @type source :: String.t() | TupleTree.t()
-  @type type :: :html | :xml | :tuple_tree
+  @type source :: Meeseeks.source()
+  @type type :: Meeseeks.parser()
 
   # Parse
 
