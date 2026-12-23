@@ -13,7 +13,7 @@ Meeseeks was created to provide a correct-by-default solution for parsing HTML s
 
 ### When should I used Floki instead of Meeseeks?
 
-- When needing to parse wellformed HTML without including Rust in your build process, Floki with the default `:mochiweb_html`-based parser should be preferred to Meeseeks which requires Rust in the build process (use of the `:mochiweb_html`-based parser with HTMl that may not be wellformed is not recommended)
+- When needing to parse wellformed HTML without depending on a NIF, Floki with the default `:mochiweb_html`-based parser should be preferred to Meeseeks which parses with a Rust NIF (use of the `:mochiweb_html`-based parser with HTMl that may not be wellformed is not recommended)
 - When needing to make updates to an HTML document, Floki should be preferred to Meeseeks which does not provide the ability to do so.
 
 ### How does Meeseeks performance compare to Floki performance?
