@@ -35,7 +35,7 @@ end
 
 ## Compatibility
 
-Meeseeks is tested with a a minimum combination of Elixir 1.16.0 and Erlang/OTP 26.0 and a maximum combination of Elixir 1.18.0 and Erlang/OTP 27.0.
+Meeseeks is tested with a minimum combination of Elixir 1.18.0 and Erlang/OTP 27.0 and a maximum combination of Elixir 1.20.0 and Erlang/OTP 29.0.
 
 ## Installation
 

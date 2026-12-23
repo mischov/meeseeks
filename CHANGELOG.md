@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Compatibility
+
+  * No longer support Elixir versions under 1.18 or Erlang/OTP versions under 27.0
+  * Support Elixir 1.18, 1.19, and 1.20 as well as Erlang/OTP 27.0, 28.0, and 29.0
+
+### Enhancements
+
+  * Update to `meeseeks_html5ever v0.16.0`
+
 ### Fixes
 
   * Fix `one` and `fetch_one` raising a `FunctionClauseError` when more than one filtered node matches after a combinator

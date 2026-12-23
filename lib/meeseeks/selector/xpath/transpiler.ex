@@ -125,10 +125,6 @@ defmodule Meeseeks.Selector.XPath.Transpiler do
 
   # selectors_from_expr
 
-  defp selectors_from_expr(%XPath.Expr.NameTest{} = expr) do
-    name_test_selectors(expr)
-  end
-
   defp selectors_from_expr(%XPath.Expr.NodeType{} = expr) do
     node_type_selectors(expr)
   end
